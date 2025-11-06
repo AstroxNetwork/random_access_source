@@ -3,8 +3,12 @@ import 'dart:typed_data';
 import 'file_ra_source.dart' as base;
 
 typedef PlatformFile = Object;
+typedef PlatformRandomAccessFile = Object;
 
 abstract class FileRASource extends base.FileRASource {
+  static FileRASource fromRAF(PlatformRandomAccessFile raf) =>
+      throw UnsupportedError('Not supported on this platform.');
+
   static Future<FileRASource> open(String path) =>
       throw UnsupportedError('Not supported on this platform.');
 

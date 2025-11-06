@@ -4,11 +4,14 @@ import 'dart:typed_data';
 import 'file_ra_source.dart' as base;
 
 typedef PlatformFile = io.File;
+typedef PlatformRandomAccessFile = io.RandomAccessFile;
 
 class FileRASource extends base.FileRASource {
   final io.RandomAccessFile _file;
 
   FileRASource._(this._file);
+
+  static FileRASource fromRAF(io.RandomAccessFile raf) => FileRASource._(raf);
 
   static Future<FileRASource> open(String path) async =>
       FileRASource._(await io.File(path).open());

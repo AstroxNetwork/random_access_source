@@ -7,6 +7,7 @@ import 'bytes_ra_source.dart';
 import 'file_ra_source.dart' as base;
 
 typedef PlatformFile = web.Blob;
+typedef PlatformRandomAccessFile = BytesRASource;
 
 @JS('fetch')
 external JSPromise<web.Response> _fetch(JSAny url);
@@ -15,6 +16,8 @@ class FileRASource extends base.FileRASource {
   final BytesRASource _bytes;
 
   FileRASource._(this._bytes);
+
+  static FileRASource fromRAF(BytesRASource raf) => FileRASource._(raf);
 
   static Future<base.FileRASource> open(String path) async {
     final res = await _fetch(path.toJS).toDart;
